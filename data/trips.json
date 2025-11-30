@@ -1,0 +1,16 @@
+[
+  {
+    "code": "BR101",
+    "name": "Skyline Serenity Retreat",
+    "length": "4 days",
+    "price": 899,
+    "description": "A peaceful mountain escape created by Amore Mims."
+  },
+  {
+    "code": "OC302",
+    "name": "Oceanfront Bliss",
+    "length": "3 days",
+    "price": 749,
+    "description": "Relax by the water with premium amenities."
+  }
+]
