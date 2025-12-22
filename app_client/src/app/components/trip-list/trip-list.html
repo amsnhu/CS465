@@ -1,0 +1,50 @@
+<h2>Trips</h2>
+
+<!-- Add Trip -->
+<div class="mb-3">
+  <h3>Add Trip</h3>
+  <input class="form-control mb-2" placeholder="Code" [(ngModel)]="newTrip.code" name="code" />
+  <input class="form-control mb-2" placeholder="Name" [(ngModel)]="newTrip.name" name="name" />
+  <input class="form-control mb-2" placeholder="Length" [(ngModel)]="newTrip.length" name="length" />
+  <input class="form-control mb-2" type="number" placeholder="Price" [(ngModel)]="newTrip.price" name="price" />
+  <textarea class="form-control mb-2" placeholder="Description" [(ngModel)]="newTrip.description" name="description"></textarea>
+
+  <button class="btn btn-primary" (click)="addTrip()">Add Trip</button>
+</div>
+
+<hr />
+
+<!-- Trip List -->
+<div *ngIf="trips.length === 0" class="text-muted">
+  No trips loaded yet.
+</div>
+
+<ul class="list-group" *ngIf="trips.length > 0">
+  <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let trip of trips">
+    <div>
+      <strong>{{ trip.name }}</strong>
+      <div class="text-muted">{{ trip.length }} • ${{ trip.price }}</div>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-sm btn-outline-secondary" (click)="selectTrip(trip)">Edit</button>
+      <button class="btn btn-sm btn-outline-danger" (click)="deleteTrip(trip)">Delete</button>
+    </div>
+  </li>
+</ul>
+
+<hr />
+
+<!-- Edit Trip -->
+<div *ngIf="selectedTrip as st">
+  <h3>Edit Trip</h3>
+
+  <input class="form-control mb-2" placeholder="Code" [(ngModel)]="st.code" name="editCode" />
+  <input class="form-control mb-2" placeholder="Name" [(ngModel)]="st.name" name="editName" />
+  <input class="form-control mb-2" placeholder="Length" [(ngModel)]="st.length" name="editLength" />
+  <input class="form-control mb-2" type="number" placeholder="Price" [(ngModel)]="st.price" name="editPrice" />
+  <textarea class="form-control mb-2" placeholder="Description" [(ngModel)]="st.description" name="editDescription"></textarea>
+
+  <button class="btn btn-success me-2" (click)="updateTrip()">Update Trip</button>
+  <button class="btn btn-secondary" (click)="clearSelection()">Cancel</button>
+</div>

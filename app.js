@@ -1,16 +1,21 @@
-const createError = require('http-errors');
+﻿const createError = require('http-errors');
 const express = require('express');
 const path = require('path');
 const cookieParser = require('cookie-parser');
 const logger = require('morgan');
 const hbs = require('hbs');
 
-// Connect to MongoDB and register models
+// Connect to MongoDB and register app_server models (Trips)
 require('./app_server/models/db');
+
+// Register User model for Module 7 auth
+require('./app_api/models/users');
 
 // Routers
 const indexRouter = require('./app_server/routes/index');
 const travelRouter = require('./app_server/routes/travel');
+// Module 7 auth router (will be mounted below)
+const apiAuthRouter = require('./app_api/routes/index');
 
 const app = express();
 
@@ -34,8 +39,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 // ---------------------
 // Routes
 // ---------------------
-app.use('/', indexRouter);      // regular pages
-app.use('/api', travelRouter);  // JSON API (e.g. /api/trips)
+app.use('/', indexRouter);        // customer-facing pages
+app.use('/api', apiAuthRouter);   // /api/auth/...
+app.use('/api', travelRouter);    // /api/trips (and later protected routes)
 
 // ---------------------
 // Error handling

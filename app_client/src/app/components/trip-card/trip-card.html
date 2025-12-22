@@ -1,0 +1,11 @@
+<div style="border: 1px solid #ccc; padding: 10px; border-radius: 8px;">
+  <strong>{{ trip.name }}</strong> ({{ trip.code }})<br />
+  <span>Length: {{ trip.length }}</span><br />
+  <span>Price: {{ trip.price }}</span><br />
+  <p>{{ trip.description }}</p>
+
+  <div style="display: flex; gap: 10px;">
+    <button (click)="onEdit()">Edit</button>
+    <button (click)="onDelete()">Delete</button>
+  </div>
+</div>
